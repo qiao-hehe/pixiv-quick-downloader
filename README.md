@@ -18,7 +18,7 @@
 - **智能目录归档 & 历史去重**：支持按类型（`Illustrations` / `Novels`）或作者名自动建立子文件夹，记录本地下载历史并支持一键跳过已下载作品。
 
 ### 安装与使用（Chrome / Edge）
-1. 从本仓库的 [Releases](https://github.com/qiahasu/pixiv-quick-downloader/releases) 下载最新压缩包并解压（或克隆本仓库）。
+1. 从本仓库的 [Releases](https://github.com/qiao-hehe/pixiv-quick-downloader/releases) 下载最新压缩包并解压（或克隆本仓库）。
 2. 打开 `chrome://extensions/` 并开启右上角 **开发者模式（Developer mode）**。
 3. 点击 **加载已解压的扩展程序（Load unpacked）**，选择扩展根目录即可使用。
 
@@ -41,4 +41,4 @@ A lightweight, zero-dependency **Chrome Manifest V3** extension for downloading 
 - **Smart Folders & Deduplication**: Organizes downloads into `Illustrations` / `Novels` (and optional author subfolders) while tracking download history locally.
 
 ## License
-[MIT](./LICENSE) © 2026 qiahasu
+[MIT](./LICENSE) © 2026 qiao-hehe
