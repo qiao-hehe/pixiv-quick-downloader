@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Pixiv 插画小说快捷下载助手",
+  "version": "1.0.0",
+  "description": "一键下载 Pixiv 高清原图/多图漫画（支持打包 ZIP）与小说文本（支持清洗排版并导出 TXT / Markdown）。",
+  "permissions": [
+    "downloads",
+    "storage",
+    "activeTab",
+    "contextMenus",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://www.pixiv.net/*",
+    "https://i.pximg.net/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "pixiv_referer_rules",
+        "enabled": true,
+        "path": "rules/pixiv-referer.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Pixiv 插画小说快捷下载助手",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.pixiv.net/*"
+      ],
+      "js": [
+        "src/utils/pixiv.js",
+        "src/utils/novel.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+/* Pixiv 插画小说快捷下载助手 - 页面注入样式 */
+
+#pqd-floating-bar {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 99998;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 210px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 150, 250, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 60, 120, 0.16);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1f2937;
+}
+
+.pqd-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.pqd-bar-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0096fa, #006ce6);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.pqd-bar-status {
+  color: #4b5563;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.pqd-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pqd-btn {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.pqd-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.pqd-btn:active {
+  transform: translateY(0);
+}
+
+.pqd-btn-primary {
+  background: linear-gradient(135deg, #0096fa, #0077e6);
+  color: #ffffff;
+}
+
+.pqd-btn-secondary {
+  background: #eaf5ff;
+  color: #0073e6;
+}
+
+.pqd-btn-ghost {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.pqd-card-dl-btn {
+  position: fixed;
+  z-index: 99997;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 150, 250, 0.94);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  box-shadow: 0 3px 10px rgba(0, 100, 200, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.pqd-card-dl-btn:hover {
+  background: #0073e6;
+  transform: scale(1.04);
+}
+
+#pqd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 99999;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.9);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#pqd-toast[data-level="success"] {
+  background: rgba(16, 185, 129, 0.94);
+}
+
+#pqd-toast[data-level="error"] {
+  background: rgba(239, 68, 68, 0.94);
+}
+
+#pqd-toast.pqd-toast-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

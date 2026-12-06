@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixiv 插画小说快捷下载助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">P</div>
+      <div>
+        <h1>Pixiv 快捷下载助手</h1>
+        <p class="subtitle">原图多图 ZIP · 小说 TXT / Markdown</p>
+      </div>
+    </div>
+    <span class="version-pill">v1.0</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="scan" type="button">当前页面</button>
+    <button class="tab-btn" data-tab="history" type="button">下载记录</button>
+    <button class="tab-btn" data-tab="settings" type="button">设置</button>
+  </nav>
+
+  <main class="main-body">
+    <!-- 页签 1：当前页面扫描与下载 -->
+    <section id="tab-scan" class="tab-panel active">
+      <div id="non-pixiv-notice" class="empty-card hidden">
+        <p class="empty-title">当前标签页不是 Pixiv 页面</p>
+        <p class="empty-desc">请先打开 Pixiv 插画、小说或画师主页后再点击插件图标。</p>
+        <button id="btn-open-pixiv" class="btn btn-primary" type="button">前往 Pixiv</button>
+      </div>
+
+      <div id="pixiv-workspace" class="hidden">
+        <!-- 详情页主作品直达区 -->
+        <div id="primary-card" class="primary-card hidden"></div>
+
+        <!-- 批量进度条 -->
+        <div id="batch-progress" class="progress-card hidden">
+          <div class="progress-head">
+            <span id="batch-progress-text">正在处理 0 / 0...</span>
+            <button id="btn-cancel-batch" class="btn-link danger" type="button">取消</button>
+          </div>
+          <div class="progress-track">
+            <div id="batch-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- 扫描列表区 -->
+        <div class="toolbar">
+          <div class="filter-group">
+            <button class="filter-chip active" data-filter="all" type="button">全部</button>
+            <button class="filter-chip" data-filter="illust" type="button">插画</button>
+            <button class="filter-chip" data-filter="novel" type="button">小说</button>
+          </div>
+          <div class="select-actions">
+            <button id="btn-select-all" class="btn-link" type="button">全选</button>
+            <button id="btn-rescan" class="btn-link" type="button">刷新</button>
+          </div>
+        </div>
+
+        <div id="scan-list" class="work-list"></div>
+
+        <div class="batch-footer">
+          <span id="selected-count" class="muted">已选 0 项</span>
+          <button id="btn-batch-download" class="btn btn-primary" type="button" disabled>
+            批量下载选中项
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页签 2：下载历史 -->
+    <section id="tab-history" class="tab-panel">
+      <div class="toolbar">
+        <span id="history-summary" class="muted">共 0 条记录</span>
+        <button id="btn-clear-history" class="btn-link danger" type="button">清空记录</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <!-- 页签 3：设置 -->
+    <section id="tab-settings" class="tab-panel">
+      <form id="settings-form" class="settings-list">
+        <div class="setting-item column">
+          <label for="set-downloadFolder">保存根目录（位于浏览器下载文件夹内）</label>
+          <input id="set-downloadFolder" type="text" placeholder="Pixiv" />
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">按类型自动分目录</div>
+            <div class="setting-desc">分为 Illustrations 与 Novels 子目录</div>
+          </div>
+          <input id="set-splitByType" type="checkbox" class="toggle" />
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">按画师 / 作者名分文件夹</div>
+            <div class="setting-desc">适合集中收藏固定作者作品</div>
+          </div>
+          <input id="set-authorSubfolder" type="checkbox" class="toggle" />
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">多图作品默认打包为 ZIP</div>
+            <div class="setting-desc">单图直接保存，多P漫画自动打包（含 info.txt）</div>
+          </div>
+          <input id="set-packMultiIllustZip" type="checkbox" class="toggle" />
+        </div>
+
+        <div class="setting-item column">
+          <label for="set-novelFormat">小说默认导出格式</label>
+          <select id="set-novelFormat">
+            <option value="both">同时保存 TXT + Markdown (.md)</option>
+            <option value="txt">仅纯文本 (.txt)</option>
+            <option value="md">仅 Markdown (.md)</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">保留小说日文注音（Ruby）</div>
+            <div class="setting-desc">将 [[rb:汉字 > 注音]] 转为 汉字(注音)</div>
+          </div>
+          <input id="set-keepRuby" type="checkbox" class="toggle" />
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">批量下载自动跳过已存作品</div>
+            <div class="setting-desc">依据本地历史记录自动去重</div>
+          </div>
+          <input id="set-skipDuplicates" type="checkbox" class="toggle" />
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">显示页面悬浮下载按钮</div>
+            <div class="setting-desc">在详情页右下角与卡片悬停时显示快捷按钮</div>
+          </div>
+          <input id="set-showHoverBar" type="checkbox" class="toggle" />
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">按住 Alt 悬停卡片秒下</div>
+            <div class="setting-desc">按住 Alt 划过作品卡片自动静默触发下载</div>
+          </div>
+          <input id="set-altHoverDownload" type="checkbox" class="toggle" />
+        </div>
+
+        <div id="settings-saved-tip" class="saved-tip">设置已自动保存</div>
+      </form>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
